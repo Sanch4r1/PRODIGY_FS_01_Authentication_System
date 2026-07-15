@@ -1,0 +1,35 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+
+<div class="text-center text-white">
+
+<h1 class="fw-bold display-5">
+Welcome 👋
+</h1>
+
+<p class="lead mt-3">
+
+A Secure Django Authentication System
+
+</p>
+
+<div class="mt-5">
+
+<a href="{% url 'register' %}" class="btn btn-warning btn-lg px-5">
+
+🚀 Register
+
+</a>
+
+<a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-5 ms-3"></a>
+
+🔑 Login
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h2 class="text-white fw-bold">Welcome Back 👋</h2>
+    <p class="text-white">Login to continue.</p>
+</div>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="text-white mb-2">Username</label>
+        {{ form.username }}
+    </div>
+
+    <div class="mb-3">
+
+        <label class="text-white mb-2">Password</label>
+
+        <div class="input-group">
+
+            {{ form.password }}
+
+            <button
+                class="btn btn-light"
+                type="button"
+                onclick="togglePassword()">
+
+                <i class="bi bi-eye" id="eyeIcon"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <button class="btn btn-warning w-100 mt-3">
+
+        Login
+
+    </button>
+
+</form>
+
+<div class="text-center mt-4">
+
+    <a href="{% url 'register' %}" class="text-white">
+
+        Don't have an account?
+
+    </a>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let password=document.getElementById("id_password");
+
+let eye=document.getElementById("eyeIcon");
+
+if(password.type==="password"){
+
+password.type="text";
+
+eye.className="bi bi-eye-slash";
+
+}
+
+else{
+
+password.type="password";
+
+eye.className="bi bi-eye";
+
+}
+
+}
+
+</script>
+
+{% endblock %}
